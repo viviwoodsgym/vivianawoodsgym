@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gimnasio de Viviana Woods</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;700&family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* --- 1. CONFIGURACIÓN GENERAL Y VARIABLES --- */
+        :root {
+            --color-principal: #FFD700;  
+            --color-fondo: #121212;      
+            --color-secundario: #1e1e1e; 
+            --color-texto: #ffffff;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Roboto', sans-serif;
+            background-color: var(--color-fondo);
+            color: var(--color-texto);
+            line-height: 1.6;
+            overflow-x: hidden; 
+        }
+
+        h1, h2, h3 {
+            font-family: 'Oswald', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* --- 2. EFECTO SCROLL REVEAL (Aparición suave) --- */
+        .reveal {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 1s ease-out;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* --- 3. BARRA DE NAVEGACIÓN (NAVBAR) --- */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 10px 0;
+            transition: 0.4s;
+            z-index: 1000;
+        }
+
+        .nav-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+        }
+
+        .nav-logo {
+            max-height: 70px;
+            width: auto;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            margin-left: 20px;
+            font-weight: bold;
+            font-size: 0.9rem;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--color-principal);
+        }
+
+        /* --- 4. HEADER / PORTADA --- */
+        header {
+            background-image: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('pesas.jpg');
+            background-size: cover;
+            background-position: center;
+            height: 90vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+        }
+
+        header h1 {
+            font-size: 4rem;
+            margin: 0;
+            color: var(--color-texto);
+            line-height: 1.1;
+        }
+        
+        header span {
+            color: var(--color-principal);
+        }
+
+        header p {
+            font-size: 1.3rem;
+            margin-top: 15px;
+            max-width: 700px;
+            color: #ddd;
+        }
+
+        .btn-accion {
+            background-color: var(--color-principal);
+            color: #000;
+            padding: 15px 35px;
+            text-decoration: none;
+            font-weight: bold;
+            margin-top: 30px;
+            border-radius: 50px;
+            transition: transform 0.3s, background-color 0.3s;
+            text-transform: uppercase;
+            border: none;
+            cursor: pointer;
+            font-family: 'Oswald', sans-serif;
+            font-size: 1rem;
+        }
+
+        .btn-accion:hover {
+            transform: scale(1.05);
+            background-color: #e6c200;
+        }
+
+        /* --- 5. SECCIONES GENERALES --- */
+        section {
+            padding: 80px 20px;
+            max-width: 900px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            color: var(--color-principal);
+            margin-bottom: 40px;
+            position: relative;
+            display: inline-block;
+        }
+
+        h2::after {
+            content: '';
+            display: block;
+            width: 50%;
+            height: 3px;
+            background: #fff;
+            margin: 10px auto 0;
+        }
+
+        /* --- 6. INFO GRID (Nosotros) --- */
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            text-align: left;
+            margin-bottom: 40px;
+        }
+
+        .info-card {
+            background: var(--color-secundario);
+            padding: 30px;
+            border-left: 4px solid var(--color-principal);
+            border-radius: 5px;
+        }
+
+        .info-card h3 {
+            color: var(--color-principal);
+            margin-top: 0;
+        }
+
+        /* --- 7. TARJETAS DE PRECIOS --- */
+        .tabla-precios {
+            display: flex;
+            flex-wrap: wrap; 
+            justify-content: center;
+            gap: 19px; 
+            width: 100%;
+        }
+
+        .plan {
+            background: var(--color-secundario);
+            padding: 22px 22px; 
+            border-radius: 15px;
+            border: 1px solid #333;
+            transition: transform 0.3s, border-color 0.3s;
+            flex-grow: 1; 
+            width: 100%;  
+            margin-bottom: 10px; 
+        }
+
+        .plan:hover {
+            transform: translateY(-5px);
+            border-color: var(--color-principal);
+            z-index: 2; 
+        }
+
+        @media (min-width: 768px) {
+            .plan {
+                width: 18%; 
+                margin-bottom: 0; 
+                flex-grow: 0; 
+            }
+        }
+
+        .plan h3 {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            color: #ccc;
+        }
+
+        .precio {
+            font-size: 2rem;
+            color: var(--color-principal);
+            font-weight: bold;
+            margin: 10px 0;
+        }
+
+        .clase-suelta {
+            margin-top: 50px;
+            background: #252525;
+            padding: 23px;
+            border-radius: 10px;
+            border: 1px dashed var(--color-principal);
+        }
+
+        .precio-mini {
+            color: var(--color-principal);
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        /* --- 8. ESTILOS DEL FORMULARIO --- */
+        .form-container {
+            background-color: var(--color-secundario);
+            padding: 40px;
+            border-radius: 10px;
+            text-align: left;
+            border: 1px solid #333;
+            max-width: 650px;
+            margin: 0 auto;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--color-principal);
+            font-weight: bold;
+            font-size: 0.9rem;
+            font-family: 'Oswald', sans-serif;
+            letter-spacing: 1px;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px;
+            border-radius: 5px;
+            border: 1px solid #444;
+            background-color: #121212;
+            color: #fff;
+            font-family: 'Roboto', sans-serif;
+            box-sizing: border-box;
+            font-size: 1rem;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--color-principal);
+            box-shadow: 0 0 5px rgba(255, 215, 0, 0.3);
+        }
+
+        input[type="file"]::file-selector-button {
+            background-color: var(--color-principal);
+            border: none;
+            padding: 5px 10px;
+            border-radius: 3px;
+            cursor: pointer;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+
+        /* Mensaje de éxito oculto */
+        #mensaje-exito {
+            display: none;
+            text-align: center;
+            padding: 40px;
+            background-color: var(--color-secundario);
+            border-radius: 10px;
+            border: 1px solid var(--color-principal);
+            margin-top: 20px;
+        }
+
+        #mensaje-exito i {
+            font-size: 4rem;
+            color: var(--color-principal);
+            margin-bottom: 20px;
+        }
+
+        /* --- 9. UBICACIÓN (MAPA) --- */
+        .contenedor-iframe {
+            background: #fff;
+            padding: 5px;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        /* --- 10. FOOTER --- */
+        footer {
+            background: #000;
+            padding: 50px 20px;
+            color: #ccc;
+            border-top: 2px solid #333;
+        }
+
+        .footer-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            text-align: left;
+            flex-wrap: wrap;
+        }
+
+        .footer-content {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        footer h3 {
+            color: var(--color-principal);
+            margin-bottom: 20px;
+        }
+
+        .contact-info p {
+            display: flex;
+            align-items: center;
+            margin: 10px 0;
+        }
+
+        .contact-info i {
+            color: var(--color-principal);
+            margin-right: 15px;
+            font-size: 1.2rem;
+            width: 25px;
+            text-align: center;
+        }
+
+        .social-icons {
+            margin-top: 20px;
+        }
+
+        .social-icons a {
+            color: var(--color-principal);
+            font-size: 1.8rem;
+            margin-right: 20px;
+            transition: color 0.3s;
+        }
+
+        .social-icons a:hover {
+            color: #fff;
+        }
+
+        .footer-logo-container {
+            flex: 0 0 auto;
+            margin-left: 20px;
+        }
+
+        .footer-logo-img {
+            max-width: 200px;
+            height: auto;
+            border-radius: 10px;
+            display: block;
+        }
+
+        .copyright {
+            font-size: 0.8rem;
+            color: #666;
+            margin-top: 30px;
+            text-align: center;
+            width: 100%;
+            border-top: 1px solid #222;
+            padding-top: 20px;
+        }
+
+        /* RESPONSIVE (Móvil) */
+        @media (max-width: 768px) {
+            .info-grid { grid-template-columns: 1fr; }
+            header h1 { font-size: 2.5rem; }
+            .footer-container { flex-direction: column; text-align: center; }
+            .contact-info p { justify-content: center; }
+            .footer-logo-container { margin-left: 0; margin-top: 30px; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav id="menu-navegacion">
+        <div class="nav-container">
+            <div class="logo">
+                <img src="logo_gym.png" alt="Logo Viviana Woods" class="nav-logo">
+            </div>
+            <div class="nav-links">
+                <a href="#nosotros">NOSOTROS</a>
+                <a href="#precios">PLANES</a>
+                <a href="#inscripcion">INSCRIPCIÓN</a>
+            </div>
+        </div>
+    </nav>
+
+    <header>
+        <h1 class="reveal">GIMNASIO<br><span>VIVIANA WOODS</span></h1>
+        <p class="reveal">Entrenamiento personalizado, ambiente familiar y resultados reales.</br>Nos enfocamos 100% en tu desarrollo muscular</p>
+        <a href="#inscripcion" class="btn-accion reveal">EMPEZAR AHORA</a>
+    </header>
+
+    <section id="nosotros" class="reveal">
+        <h2>Entrenamiento Profesional</h2>
+        <div class="info-grid">
+            <div class="info-card">
+                <h3><i class="fas fa-dumbbell"></i> Rutinas Personalizadas</h3>
+                <p>Tu entrenamiento de musculación está en buenas manos. Las rutinas son diseñadas y supervisadas personalmente por <strong>Viviana Woods</strong>, entrenadora profesional y dueña del gimnasio, para asegurar que alcances tus objetivos de forma segura.</p>
+            </div>
+            <div class="info-card">
+                <h3><i class="fas fa-clock"></i> Horarios de Atención</h3>
+                <p><strong>Lunes a Viernes:</strong></p>
+                <ul style="list-style: none; padding: 0;">
+                    <li style="margin-bottom: 5px;">☀️ Mañana: 07:30 a 10:30 hs</li>
+                    <li>🌙 Tarde/Noche: 13:30 a 21:00 hs</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section id="precios" class="reveal">
+        <h2>Nuestros Planes Mensuales</h2>
+        <p>Elige tu constancia semanal y ahorra en tu plan.</p>
+        
+        <div class="tabla-precios">
+            <div class="plan reveal">
+                <h3>2 Veces x Semana</h3>
+                <p class="precio">$32.000</p>
+                <p><small>Mensual</small></p>
+            </div>
+            <div class="plan reveal">
+                <h3>3 Veces x Semana</h3>
+                <p class="precio">$35.000</p>
+                <p><small>Mensual</small></p>
+            </div>
+            <div class="plan reveal">
+                <h3>4 Veces x Semana</h3>
+                <p class="precio">$37.000</p>
+                <p><small>Mensual</small></p>
+            </div>
+            <div class="plan reveal">
+                <h3>5 Veces x Semana</h3>
+                <p class="precio">$40.000</p>
+                <p><small>Mensual / Pase Libre</small></p>
+            </div>
+        </div>
+
+        <div class="clase-suelta reveal">
+            <h3>¿Prefieres ir día a día?</h3>
+            <p>Opción de Pase Diario / Clase Suelta:</p>
+            <p>Sin rutina: <span class="precio-mini">$4.000</span> | Con rutina personalizada: <span class="precio-mini">$6.000</span></p>
+        </div>
+    </section>
+
+    <section id="inscripcion" class="reveal">
+        <h2>Inscripción Online</h2>
+        
+    <form id="form-inscripcion" class="form-container" action="https://formsubmit.co/viviwoodsgym@gmail.com" method="POST" enctype="multipart/form-data">
+    
+        <input type="hidden" name="_captcha" value="false">
+        <input type="hidden" name="_next" value="http://127.0.0.1:5500/index.html?status=success">
+        <input type="hidden" name="_subject" value="Nueva Inscripción Web - Gimnasio Viviana Woods">
+
+        <div class="form-group">
+        <label for="nombre">NOMBRE Y APELLIDO:</label>
+        <input type="text" id="nombre" name="nombre" class="form-control" required>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+            <div class="form-group">
+                <label for="edad">EDAD:</label>
+                <input type="number" id="edad" name="edad" class="form-control" min="9" max="99" required>
+            </div>
+            <div class="form-group">
+                <label for="telefono">TELÉFONO:</label>
+                <input type="tel" id="telefono" name="telefono" class="form-control" required>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label for="plan">SELECCIONA TU PLAN:</label>
+            <select id="plan" name="plan" class="form-control" required>
+                <option value="" disabled selected>-- Elige una opción --</option>
+                <option value="pase_diario">Clase Suelta</option>
+                <option value="2x_semana">2 Veces x Semana</option>
+                <option value="3x_semana">3 Veces x Semana</option>
+                <option value="4x_semana">4 Veces x Semana</option>
+                <option value="5x_semana">5 Veces x Semana (Pase Libre)</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="horarios">DÍAS Y HORARIOS PREFERIDOS:</label>
+            <input type="text" id="horarios" name="horarios" class="form-control" placeholder="Ej: Lunes y miércoles por la tarde" required>
+        </div>
+
+        <div class="form-group">
+            <label for="objetivo">TU OBJETIVO:</label>
+            <textarea id="objetivo" name="objetivo" class="form-control" rows="2" placeholder="Ej: Ganar fuerza, salud..." required></textarea>
+        </div>
+
+        <div class="form-group">
+            <label for="dni">FOTO DNI:</label>
+            <input type="file" id="dni" name="dni" class="form-control" accept="image/*" required>
+        </div>
+
+        <div class="form-group">
+            <label for="apto">APTO FÍSICO (PDF o Foto):</label>
+            <input type="file" id="apto" name="apto_fisico" class="form-control" accept="image/*,.pdf" required>
+        </div>
+
+        <div class="form-group">
+            <label for="consultas">CONSULTAS (Opcional):</label>
+            <textarea id="consultas" name="consultas" class="form-control" rows="3"></textarea>
+        </div>
+
+        <button type="submit" class="btn-accion" style="width: 100%;">ENVIAR INSCRIPCIÓN</button>
+    </form>
+
+        <div id="mensaje-exito">
+            <i class="fas fa-check-circle"></i>
+            <h3>¡SOLICITUD ENVIADA!</h3>
+            <p>Gracias por registrarte en el Gimnasio de Viviana Woods.</p>
+            <p>Revisaremos tus datos y te contactaremos a la brevedad para confirmar tu inicio.</p>
+            <button onclick="location.reload()" class="btn-accion" style="margin-top:20px;">VOLVER</button>
+        </div>
+    </section>
+
+    <section id="ubicacion" class="reveal">
+        <h2>Dónde Estamos</h2>
+        <div class="contenedor-iframe">
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3564.938766201114!2d-58.17479892447673!3d-26.18243537710003!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94450c6418985c9d%3A0x1314061081016328!2sGonz%C3%A1lez%20Lelong%201045%2C%20P3600%20Formosa!5e0!3m2!1ses!2sar!4v1715798563947!5m2!1ses!2sar" width="100%" height="400" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-container">
+            <div class="footer-content">
+                <h3>CONTACTO</h3>
+                <div class="contact-info">
+                    <p><i class="fas fa-phone"></i> +54 3704 410228</p>
+                    <p><i class="fas fa-envelope"></i> viviwoodsgym@gmail.com</p>
+                    <p><i class="fas fa-map-marker-alt"></i> Av. González Lelong 1045, Formosa</p>
+                </div>
+
+                <div class="social-icons">
+                    <a href="https://www.instagram.com/vivi_woodsgym" target="_blank"><i class="fab fa-instagram"></i></a>
+                    <a href="https://www.facebook.com/p/GIMNASIO-DE-VIVIANA-WOODS-100063871890129/" target="_blank"><i class="fab fa-facebook"></i></a>
+                </div>
+            </div>
+
+            <div class="footer-logo-container">
+                <img src="logo_letras.png" alt="Logo Gimnasio Footer" class="footer-logo-img">
+            </div>
+        </div>
+        
+        <div class="copyright">
+            <p>© 2025 Gimnasio de Viviana Woods. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <script>
+        // 1. Menú Navbar
+        const nav = document.getElementById('menu-navegacion');
+        window.addEventListener('scroll', function() {
+            if (window.scrollY > 50) {
+                nav.style.backgroundColor = "rgba(0, 0, 0, 0.95)";
+                nav.style.boxShadow = "0 2px 10px rgba(0,0,0,0.5)";
+                nav.style.padding = "5px 0"; 
+            } else {
+                nav.style.backgroundColor = "transparent";
+                nav.style.boxShadow = "none";
+                nav.style.padding = "10px 0";
+            }
+        });
+
+        // 2. Scroll Reveal
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        });
+        document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+
+        // 3. LÓGICA DE AVISO DE ÉXITO
+    const form = document.getElementById('form-inscripcion');
+    const mensajeExito = document.getElementById('mensaje-exito');
+
+    const urlParams = new URLSearchParams(window.location.search);
+    
+    if (urlParams.get('status') === 'success') {
+        form.style.display = 'none'; 
+        mensajeExito.style.display = 'block'; 
+        mensajeExito.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        
+        window.history.replaceState({}, document.title, window.location.pathname);
+    }
+
+    form.addEventListener('submit', function() {
+        const boton = form.querySelector('button[type="submit"]');
+        boton.textContent = "ENVIANDO...";
+        boton.style.opacity = "0.7";
+    });
+    </script>
+
+</body>
+</html>
